@@ -1019,7 +1019,7 @@ input[type="range"] { width: 100%; accent-color: var(--bordeaux); }
     right: 0;
     z-index: 130;
     display: none;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: rgba(33, 19, 28, 0.97);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
@@ -1160,4 +1160,69 @@ input[type="range"] { width: 100%; accent-color: var(--bordeaux); }
     .add-to-cart-detail .qty-selector { flex: 1; }
     .add-to-cart-detail .btn { flex: 2; }
     .section-header { margin-bottom: 40px; }
+}
+
+/* ============================================================
+   Compléments : favoris, pagination, suivi de commande, retrait
+   ============================================================ */
+
+.optional { font-weight: 300; color: var(--ink-soft); font-size: 0.82rem; }
+
+.delivery-fieldset { border: none; padding: 0; margin: 30px 0; }
+.delivery-fieldset legend { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; padding: 0; }
+.delivery-fieldset .payment-option { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; transition: border-color 0.25s ease; }
+.delivery-fieldset .payment-option:hover { border-color: var(--bordeaux); }
+.delivery-fieldset .payment-option input { accent-color: var(--bordeaux); margin-top: 4px; }
+.delivery-fieldset .payment-option-body strong { display: block; font-weight: 500; }
+.delivery-fieldset .payment-option-body small { color: var(--ink-soft); font-weight: 300; }
+
+.fav-toggle {
+    position: absolute; top: 12px; right: 12px; z-index: 3;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(255, 253, 252, 0.92);
+    color: var(--ink-soft); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.fav-toggle svg { width: 18px; height: 18px; }
+.fav-toggle:hover { color: var(--bordeaux); border-color: var(--bordeaux); transform: scale(1.06); }
+.fav-toggle.active { color: var(--gold); border-color: var(--gold); }
+.fav-toggle.active svg { fill: var(--gold); }
+
+.pagination { display: flex; gap: 8px; justify-content: center; margin-top: 44px; flex-wrap: wrap; }
+.page-link {
+    min-width: 40px; padding: 9px 14px; text-align: center;
+    border: 1px solid var(--line); border-radius: 999px;
+    font-size: 0.9rem; color: var(--ink-soft); text-decoration: none;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+.page-link:hover { border-color: var(--bordeaux); color: var(--ink); }
+.page-link.current { background: var(--white); border-color: var(--white); color: var(--ink); }
+
+.suivi-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+.suivi-form-col { max-width: 560px; }
+.suivi-card { background: var(--blush); border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px; }
+.suivi-timeline { list-style: none; margin: 22px 0 26px; padding: 0; display: flex; }
+.suivi-timeline li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; }
+.suivi-timeline li::before {
+    content: ""; position: absolute; top: 7px; left: -50%; width: 100%; height: 1px;
+    background: var(--line);
+}
+.suivi-timeline li:first-child::before { display: none; }
+.suivi-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); z-index: 1; }
+.suivi-timeline li.done::before { background: var(--gold); }
+.suivi-timeline li.done .suivi-dot { background: var(--gold); border-color: var(--gold); }
+.suivi-timeline li.current .suivi-dot { box-shadow: 0 0 0 4px rgba(197, 161, 107, 0.25); }
+.suivi-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+.suivi-timeline li.done .suivi-label { color: var(--ink); }
+.suivi-cancelled { background: #F8E7E2; color: #8E3B2C; border-radius: 10px; padding: 16px 18px; margin-bottom: 20px; }
+.suivi-cancelled h2 { font-size: 1.1rem; margin-bottom: 4px; }
+.suivi-details { margin-bottom: 20px; }
+
+.favoris-section .section-header { margin-bottom: 32px; }
+#favoris-grid { margin-bottom: 40px; }
+.bottom-favoris .cart-count { background: var(--gold); color: var(--white); }
+
+@media (max-width: 900px) {
+    .suivi-layout { grid-template-columns: 1fr; gap: 36px; }
 }

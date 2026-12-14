@@ -10,22 +10,30 @@ Plateforme e-commerce complète pour la marque ALBA ORGANIC (cosmétiques, soins
 - Fiches produit : galerie, description, composition, conseils d'utilisation, type de peau, quantité, produits similaires.
 - Pages dédiées par gamme (Teint Noir / Marron / Clair) et par catégorie (savons, gels de douche, kits visage, accessoires).
 - Panier persistant (session + restauration locale), modification des quantités, sous-total, frais de livraison.
-- Commande **sans création de compte** : formulaire validé côté serveur, récapitulatif avant validation, numéro de commande unique, décrément automatique du stock.
-- Paiement : Wave, Orange Money, paiement à la livraison (activable/désactivable).
+- Commande **sans création de compte** : formulaire validé côté serveur (nom, téléphone, e-mail facultatif, région, ville, quartier, mode de livraison), récapitulatif avant validation, numéro de commande unique, panier revérifié contre la base (prix et stock) avant enregistrement, décrément automatique du stock.
+- Paiement : Wave, Orange Money, paiement à la livraison (activable/désactivables) ; retrait en boutique activable avec adresse affichée au client.
+- **Suivi de commande sans compte** (`suivi.php`) : numéro de commande + téléphone, chronologie des statuts (en attente, confirmée, en préparation, expédiée, livrée, annulée).
+- **Favoris** : cœur sur chaque carte produit, conservation locale sans compte, page `favoris.php` avec ajout au panier.
+- Boutique : recherche, filtres (catégorie, gamme, prix, disponibilité), tris (nouveautés, promotions d'abord, prix croissant/décroissant) et pagination.
 - Confirmation de commande avec instructions de paiement et notification WhatsApp préremplie.
 
 ### Administration (`/admin`)
 - Connexion sécurisée (mot de passe hashé, sessions régénérées, CSRF).
-- Tableau de bord : chiffre d'affaires, commandes par statut, produits, ruptures de stock.
+- Tableau de bord : chiffre d'affaires, commandes par statut (dont « en préparation »), produits, ruptures de stock.
 - Produits : ajout / modification / suppression, upload multi-images, prix, prix promo, stock, badges (nouveauté, best-seller), activation.
-- Commandes : consultation, détails client, changement de statut (en attente → confirmée → expédiée → livrée / annulée).
-- Contenu : bannières, témoignages, informations de contact, réseaux sociaux, numéros de paiement, frais de livraison.
+- **Catégories & gammes** : création, modification, suppression, ordre d'affichage, activation.
+- Commandes : consultation, détails client (téléphone, e-mail, région, mode de livraison), changement de statut (en attente → confirmée → en préparation → expédiée → livrée / annulée).
+- Contenu : bannières, témoignages, informations de contact, réseaux sociaux, numéros de paiement, frais de livraison, retrait en boutique.
 
 ## Installation
 
 1. **Base de données** : créer une base MySQL (`alba_organic`) puis importer :
    ```bash
    mysql -u USER -p alba_organic < database/alba_organic.sql
+   ```
+   Sur une base existante créée avec la version v1 du schéma, appliquez plutôt la migration :
+   ```bash
+   mysql -u USER -p alba_organic < database/migration-v2.sql
    ```
    Créer un utilisateur dédié (exemple) :
    ```sql

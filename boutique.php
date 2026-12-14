@@ -17,8 +17,11 @@ $cat = query_str('categorie');
 $tri = query_str('tri', 'recent');
 $dispo = query_str('dispo');
 $prixMax = isset($_GET['prix_max']) && is_scalar($_GET['prix_max']) && (string)$_GET['prix_max'] !== '' ? (int)$_GET['prix_max'] : $maxPrice;
+$pageRaw = $_GET['page'] ?? 1;
+$page = max(1, (int)(is_scalar($pageRaw) ? $pageRaw : 1));
+$perPage = 12;
 
-$validTri = ['recent', 'prix_asc', 'prix_desc'];
+$validTri = ['recent', 'prix_asc', 'prix_desc', 'promo'];
 if (!in_array($tri, $validTri, true)) {
     $tri = 'recent';
 }
@@ -54,13 +57,57 @@ switch ($tri) {
     case 'prix_desc':
         $sql .= ' ORDER BY LEAST(p.price, IFNULL(NULLIF(p.promo_price, 0), p.price)) DESC';
         break;
+    case 'promo':
+        $sql .= ' ORDER BY (p.promo_price IS NOT NULL AND p.promo_price > 0 AND p.promo_price < p.price) DESC, p.created_at DESC';
+        break;
     default:
         $sql .= ' ORDER BY p.created_at DESC';
 }
 
+$countSql = 'SELECT COUNT(*) FROM products p JOIN categories c ON c.id = p.category_id WHERE p.active = 1';
+$countParams = [];
+if ($q !== '') {
+    $countSql .= ' AND (p.name LIKE :q1 OR p.short_description LIKE :q2 OR p.description LIKE :q3)';
+    $countParams[':q1'] = '%' . $q . '%';
+    $countParams[':q2'] = '%' . $q . '%';
+    $countParams[':q3'] = '%' . $q . '%';
+}
+if ($cat !== '') {
+    $countSql .= ' AND c.slug = :cat';
+    $countParams[':cat'] = $cat;
+}
+if ($dispo === '1') {
+    $countSql .= ' AND p.stock > 0';
+} elseif ($dispo === '0') {
+    $countSql .= ' AND p.stock <= 0';
+}
+$countSql .= ' AND LEAST(p.price, IFNULL(NULLIF(p.promo_price, 0), p.price)) <= :prix_max';
+$countParams[':prix_max'] = $prixMax;
+
+$countStmt = db()->prepare($countSql);
+$countStmt->execute($countParams);
+$totalProducts = (int)$countStmt->fetchColumn();
+$totalPages = max(1, (int)ceil($totalProducts / $perPage));
+$page = min($page, $totalPages);
+$offset = ($page - 1) * $perPage;
+
+$sql .= ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
+
 $stmt = db()->prepare($sql);
 $stmt->execute($params);
 $products = $stmt->fetchAll();
+
+if (!function_exists('boutique_page_url')) {
+    function boutique_page_url(int $p): string
+    {
+        global $q, $cat, $tri, $dispo, $prixMax;
+        $params = array_filter([
+            'q' => $q, 'categorie' => $cat, 'tri' => $tri !== 'recent' ? $tri : '',
+            'dispo' => $dispo, 'prix_max' => $prixMax, 'page' => $p > 1 ? $p : '',
+        ], fn($v) => (string)$v !== '');
+        return u('boutique.php' . ($params ? '?' . http_build_query($params) : ''));
+    }
+}
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -143,6 +190,7 @@ require __DIR__ . '/includes/header.php';
                     <label for="tri">Trier par</label>
                     <select name="tri" id="tri">
                         <option value="recent" <?= $tri === 'recent' ? 'selected' : '' ?>>Nouveautés</option>
+                        <option value="promo" <?= $tri === 'promo' ? 'selected' : '' ?>>Promotions d'abord</option>
                         <option value="prix_asc" <?= $tri === 'prix_asc' ? 'selected' : '' ?>>Prix croissant</option>
                         <option value="prix_desc" <?= $tri === 'prix_desc' ? 'selected' : '' ?>>Prix décroissant</option>
                     </select>
@@ -159,6 +207,16 @@ require __DIR__ . '/includes/header.php';
             <div class="product-grid">
                 <?php foreach ($products as $product) require __DIR__ . '/includes/product-card.php'; ?>
             </div>
+
+            <?php if ($totalPages > 1): ?>
+            <nav class="pagination" aria-label="Pages de la boutique">
+                <?php if ($page > 1): ?><a class="page-link" href="<?= boutique_page_url($page - 1) ?>">← Précédente</a><?php endif; ?>
+                <?php for ($p = max(1, $page - 2); $p <= min($totalPages, $page + 2); $p++): ?>
+                <a class="page-link <?= $p === $page ? 'current' : '' ?>" href="<?= boutique_page_url($p) ?>" <?= $p === $page ? 'aria-current="page"' : '' ?>><?= $p ?></a>
+                <?php endfor; ?>
+                <?php if ($page < $totalPages): ?><a class="page-link" href="<?= boutique_page_url($page + 1) ?>">Suivante →</a><?php endif; ?>
+            </nav>
+            <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>

@@ -226,6 +226,95 @@ function delivery_fee_for_city(string $city): int
     return mb_strtolower(trim($city)) === 'dakar' ? $dakar : $regions;
 }
 
+function senegal_regions(): array
+{
+    return [
+        'Dakar', 'Diourbel', 'Fatick', 'Kaffrine', 'Kaolack', 'Kédougou',
+        'Kolda', 'Louga', 'Matam', 'Saint-Louis', 'Sédhiou', 'Tambacounda',
+        'Thiès', 'Ziguinchor',
+    ];
+}
+
+function delivery_fee_for_order(string $deliveryMode, string $region, string $city): int
+{
+    if ($deliveryMode === 'retrait') {
+        return 0;
+    }
+    $trimmedRegion = trim($region);
+    if ($trimmedRegion !== '' && $trimmedRegion !== 'Dakar') {
+        return (int)get_setting('delivery_fee_regions', '3500');
+    }
+    return delivery_fee_for_city($city);
+}
+
+/**
+ * Revérifie le panier contre la base au moment de la commande :
+ * produits actifs uniquement, quantités bornées au stock réel,
+ * prix et prix promo relus depuis la base.
+ */
+function cart_validate_against_db(): array
+{
+    $items = cart_items_ref();
+    if (!$items) {
+        return ['ok' => false, 'reason' => 'empty'];
+    }
+    $ids = array_map('intval', array_keys($items));
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = db()->prepare(
+        "SELECT id, name, price, promo_price, stock FROM products
+         WHERE id IN ($placeholders) AND active = 1"
+    );
+    $stmt->execute($ids);
+    $rows = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $rows[(int)$row['id']] = $row;
+    }
+
+    $changed = false;
+    foreach ($items as $productId => $item) {
+        $pid = (int)$productId;
+        if (!isset($rows[$pid])) {
+            unset($items[$pid]);
+            $changed = true;
+            continue;
+        }
+        $row = $rows[$pid];
+        $price = cart_price((int)$row['price'], $row['promo_price']);
+        $maxStock = max(0, (int)$row['stock']);
+        $qty = (int)$item['quantity'];
+        if ($maxStock === 0) {
+            unset($items[$pid]);
+            $changed = true;
+            continue;
+        }
+        if ((string)$item['name'] !== (string)$row['name'] || (int)$item['price'] !== $price) {
+            $changed = true;
+        }
+        $items[$pid]['name'] = (string)$row['name'];
+        $items[$pid]['price'] = $price;
+        if ($qty > $maxStock) {
+            $items[$pid]['quantity'] = $maxStock;
+            $changed = true;
+        }
+    }
+
+    if (!$items) {
+        return ['ok' => false, 'reason' => 'empty'];
+    }
+    if ($changed) {
+        cart_clear();
+        foreach ($items as $item) {
+            $_SESSION['cart'][(int)$item['product_id']] = $item;
+        }
+    }
+    return ['ok' => true, 'items' => $items, 'changed' => $changed];
+}
+
+function normalize_phone(string $phone): string
+{
+    return preg_replace('/\D/', '', $phone) ?? '';
+}
+
 function cart_sync_from_client(array $items): void
 {
     if (!$items) {
@@ -301,11 +390,12 @@ function is_promo(array $product): bool
 function order_statuses(): array
 {
     return [
-        'en_attente' => 'En attente',
-        'confirmee'  => 'Confirmée',
-        'expediee'   => 'Expédiée',
-        'livree'     => 'Livrée',
-        'annulee'    => 'Annulée',
+        'en_attente'     => 'En attente',
+        'confirmee'      => 'Confirmée',
+        'en_preparation' => 'En préparation',
+        'expediee'       => 'Expédiée',
+        'livree'         => 'Livrée',
+        'annulee'        => 'Annulée',
     ];
 }
 

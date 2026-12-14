@@ -37,6 +37,9 @@ $aboutText = get_setting('about_text');
             <ul>
                 <li><a href="<?= u('boutique.php') ?>">Boutique</a></li>
                 <li><a href="<?= u('panier.php') ?>">Mon panier</a></li>
+                <li><a href="<?= u('favoris.php') ?>">Mes favoris</a></li>
+                <li><a href="<?= u('suivi.php') ?>">Suivre ma commande</a></li>
+                <li><a href="<?= u('apropos.php') ?>">À propos</a></li>
                 <li><a href="<?= u('contact.php') ?>">Contact</a></li>
                 <li><a href="<?= u('cgv.php') ?>">Conditions générales</a></li>
                 <li><a href="<?= u('confidentialite.php') ?>">Politique de confidentialité</a></li>
@@ -88,9 +91,14 @@ $aboutText = get_setting('about_text');
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
         <span>Boutique</span>
     </a>
-    <a href="<?= u('index.php') ?>#categories">
+    <a href="<?= u('boutique.php') ?>" class="bottom-collections">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-        <span>Catégories</span>
+        <span>Collections</span>
+    </a>
+    <a href="<?= u('favoris.php') ?>" class="bottom-favoris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.4 3.5 6.9 5.4 5 7.9 5c1.6 0 3.1.8 4.1 2.2C13 5.8 14.5 5 16.1 5c2.5 0 4.4 1.9 4.4 4.4 0 3.8-3.5 7.1-8.5 11.1z"/></svg>
+        <span>Favoris</span>
+        <span class="cart-count" id="fav-count-bottom" hidden>0</span>
     </a>
     <a href="<?= u('panier.php') ?>" class="bottom-cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>

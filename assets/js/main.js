@@ -321,25 +321,198 @@
 
     /* ---------- Commande : aperçu des frais ---------- */
 
+    var regionSelect = $('#region');
     var cityInput = $('#city');
     var feePreview = $('#delivery-fee-preview');
     var totalPreview = $('#total-preview');
-    if (cityInput && feePreview && totalPreview) {
-        cityInput.addEventListener('change', function () {
-            var city = (cityInput.value || '').trim().toLowerCase();
-            var dakar = parseInt(feePreview.dataset.feeDakar || '2000', 10);
-            var regions = parseInt(feePreview.dataset.feeRegions || '3500', 10);
-            var fee = city === 'dakar' ? dakar : regions;
-            var rows = $$('.summary-item strong');
-            var subtotal = 0;
-            rows.forEach(function (el) {
-                var num = parseInt(el.textContent.replace(/[^\d]/g, ''), 10) || 0;
-                subtotal += num;
+
+    function deliveryMode() {
+        var checked = document.querySelector('input[name="delivery_mode"]:checked');
+        return checked ? checked.value : 'livraison';
+    }
+
+    function updateFeePreview() {
+        if (!feePreview || !totalPreview) return;
+        var dakar = parseInt(feePreview.dataset.feeDakar || '2000', 10);
+        var regions = parseInt(feePreview.dataset.feeRegions || '3500', 10);
+        var fee;
+        if (deliveryMode() === 'retrait') {
+            fee = 0;
+        } else {
+            var region = regionSelect ? regionSelect.value : '';
+            fee = (region && region !== 'Dakar') ? regions : dakar;
+        }
+        var rows = $$('.summary-item strong');
+        var subtotal = 0;
+        rows.forEach(function (el) {
+            var num = parseInt(el.textContent.replace(/[^\d]/g, ''), 10) || 0;
+            subtotal += num;
+        });
+        feePreview.textContent = formatFcfa(fee);
+        totalPreview.textContent = formatFcfa(subtotal + fee);
+    }
+
+    if (feePreview && totalPreview) {
+        if (regionSelect) regionSelect.addEventListener('change', updateFeePreview);
+        if (cityInput) cityInput.addEventListener('change', updateFeePreview);
+        $$('input[name="delivery_mode"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                var addressFields = $('#delivery-address-fields');
+                if (addressFields) addressFields.hidden = deliveryMode() === 'retrait';
+                updateFeePreview();
             });
-            feePreview.textContent = formatFcfa(fee);
-            totalPreview.textContent = formatFcfa(subtotal + fee);
+        });
+        updateFeePreview();
+    }
+
+    /* ---------- Favoris (localStorage) ---------- */
+
+    var FAV_KEY = 'alba_favoris_v1';
+
+    function readFavorites() {
+        try {
+            var raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+            return Array.isArray(raw) ? raw.filter(function (id) { return parseInt(id, 10) > 0; }) : [];
+        } catch (e) { return []; }
+    }
+
+    function writeFavorites(ids) {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(ids)); } catch (e) { }
+    }
+
+    function updateFavCounters() {
+        var count = readFavorites().length;
+        var el = $('#fav-count-bottom');
+        if (el) {
+            el.textContent = count;
+            if (count > 0) { el.removeAttribute('hidden'); } else { el.setAttribute('hidden', ''); }
+        }
+    }
+
+    function syncFavButtons() {
+        var ids = readFavorites();
+        $$('.fav-toggle').forEach(function (btn) {
+            var active = ids.indexOf(parseInt(btn.dataset.favId, 10)) !== -1;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
     }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.fav-toggle') : null;
+        if (!btn) return;
+        e.preventDefault();
+        var id = parseInt(btn.dataset.favId, 10);
+        var ids = readFavorites();
+        var index = ids.indexOf(id);
+        if (index === -1) {
+            ids.push(id);
+            showToast('Ajouté à vos favoris');
+        } else {
+            ids.splice(index, 1);
+            showToast('Retiré de vos favoris');
+        }
+        writeFavorites(ids);
+        syncFavButtons();
+        updateFavCounters();
+        if (typeof window.renderFavorisPage === 'function') window.renderFavorisPage();
+    });
+
+    /* ---------- Page favoris ---------- */
+
+    window.renderFavorisPage = function () {
+        var grid = $('#favoris-grid');
+        var empty = $('#favoris-empty');
+        if (!grid) return;
+        var ids = readFavorites();
+        if (!ids.length) {
+            grid.hidden = true;
+            grid.innerHTML = '';
+            if (empty) empty.hidden = false;
+            updateFavCounters();
+            return;
+        }
+        fetch(BASE_URL + 'api/favoris.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ csrf_token: csrfToken, ids: ids }),
+            credentials: 'same-origin'
+        }).then(function (res) { return res.json(); }).then(function (data) {
+            if (!data || !data.ok) return;
+            if (!data.products.length) {
+                grid.hidden = true;
+                if (empty) empty.hidden = false;
+                updateFavCounters();
+                return;
+            }
+            var escHtml = function (s) {
+                return String(s).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            };
+            grid.innerHTML = data.products.map(function (p) {
+                var url = BASE_URL + 'produit.php?slug=' + encodeURIComponent(p.slug);
+                var name = escHtml(p.name);
+                var badges = '';
+                if (p.stock <= 0) {
+                    badges = '<span class="badge badge-out">Rupture</span>';
+                } else {
+                    if (p.promo) badges += '<span class="badge badge-promo">Promo</span>';
+                    if (p.is_new) badges += '<span class="badge">Nouveau</span>';
+                    if (p.is_best_seller) badges += '<span class="badge">Best-seller</span>';
+                }
+                var action = p.stock > 0
+                    ? '<button type="button" class="btn btn-primary btn-small" data-fav-add-cart="' + p.id + '">Ajouter</button>'
+                    : '<span class="btn btn-disabled btn-small">Indisponible</span>';
+                return '<article class="product-card reveal visible">' +
+                    '<div class="product-card-media">' +
+                    '<a href="' + url + '"><img src="' + BASE_URL + escHtml(p.image) + '" alt="' + name + '" loading="lazy" width="600" height="600"></a>' +
+                    '<button type="button" class="fav-toggle active" data-fav-id="' + p.id + '" aria-label="Retirer des favoris" aria-pressed="true">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.4 3.5 6.9 5.4 5 7.9 5c1.6 0 3.1.8 4.1 2.2C13 5.8 14.5 5 16.1 5c2.5 0 4.4 1.9 4.4 4.4 0 3.8-3.5 7.1-8.5 11.1z"/></svg>' +
+                    '</button>' +
+                    '<div class="product-badges">' + badges + '</div></div>' +
+                    '<div class="product-card-body">' +
+                    (p.category_name ? '<p class="product-category">' + escHtml(p.category_name) + '</p>' : '') +
+                    '<h3 class="product-title"><a href="' + url + '">' + name + '</a></h3>' +
+                    '<p class="product-price">' +
+                    (p.promo ? '<span class="price-old">' + formatFcfa(p.price) + '</span>' : '') +
+                    '<span class="price-current">' + formatFcfa(p.effective_price) + '</span></p>' +
+                    '<div class="product-card-actions">' + action +
+                    '<a class="link-arrow" href="' + url + '">Voir le produit →</a></div>' +
+                    '</div></article>';
+            }).join('');
+            grid.hidden = false;
+            if (empty) empty.hidden = true;
+            updateFavCounters();
+        }).catch(function () { });
+    };
+
+    if ($('#favoris-grid')) {
+        window.renderFavorisPage();
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-fav-add-cart]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        var productId = parseInt(btn.dataset.favAddCart, 10);
+        btn.disabled = true;
+        apiCart({ action: 'add', product_id: productId, quantity: 1 }).then(function (data) {
+            btn.disabled = false;
+            if (data && data.ok) {
+                updateCartCounters(data.count);
+                showToast('Produit ajouté au panier');
+            } else {
+                showToast((data && data.error) || 'Ajout impossible');
+            }
+        }).catch(function () {
+            btn.disabled = false;
+            showToast('Connexion impossible, réessayez');
+        });
+    });
+
+    syncFavButtons();
+    updateFavCounters();
 
     /* ---------- Marque la page active ---------- */
 

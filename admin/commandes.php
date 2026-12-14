@@ -48,6 +48,7 @@ $notice = flash('admin_notice');
         <nav class="admin-nav">
             <a href="<?= u('admin/index.php') ?>">Tableau de bord</a>
             <a href="<?= u('admin/produits.php') ?>">Produits</a>
+            <a href="<?= u('admin/categories.php') ?>">Catégories</a>
             <a href="<?= u('admin/commandes.php') ?>" class="active">Commandes</a>
             <a href="<?= u('admin/contenu.php') ?>">Contenu</a>
         </nav>

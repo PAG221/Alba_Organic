@@ -16,6 +16,9 @@ $detailUrl = u('produit.php?slug=' . urlencode($product['slug']));
         <a href="<?= $detailUrl ?>">
             <img src="<?= u($imagePath) ?>" alt="<?= e($product['name']) ?>" loading="lazy" width="600" height="600">
         </a>
+        <button type="button" class="fav-toggle" data-fav-id="<?= (int)$product['id'] ?>" aria-label="Ajouter <?= e($product['name']) ?> aux favoris" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.4 3.5 6.9 5.4 5 7.9 5c1.6 0 3.1.8 4.1 2.2C13 5.8 14.5 5 16.1 5c2.5 0 4.4 1.9 4.4 4.4 0 3.8-3.5 7.1-8.5 11.1z"/></svg>
+        </button>
         <div class="product-badges">
             <?php if ($outOfStock): ?>
             <span class="badge badge-out">Rupture</span>
