@@ -36,6 +36,10 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
+<div class="announce-bar" role="note">
+    Livraison Dakar &amp; régions<span class="sep">·</span>Wave<span class="sep">·</span>Orange Money<span class="sep">·</span>Paiement à la livraison
+</div>
+
 <header class="site-header" id="site-header">
     <div class="header-inner container">
         <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
