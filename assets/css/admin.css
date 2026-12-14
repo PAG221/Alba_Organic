@@ -2,7 +2,25 @@
    ALBA ORGANIC – Administration
    ============================================================ */
 
-.admin-body { background: var(--blush); }
+.admin-body {
+    /* L'administration conserve une interface claire et lisible */
+    --white: #FFFFFF;
+    --blush: #FAF3F1;
+    --blush-dark: #F3E2DF;
+    --blush-deep: #F5E3E3;
+    --rose: #D98A9F;
+    --rose-pale: #F6E7EC;
+    --rose-soft: #F3D9DC;
+    --bordeaux: #873B59;
+    --bordeaux-dark: #541C35;
+    --ink: #33222B;
+    --ink-soft: #86646F;
+    --line: #EDE0E0;
+    --gold: #A98B4F;
+    --sage: #7E8A6C;
+    --shadow-soft: 0 10px 26px rgba(84, 28, 53, 0.10);
+    background: var(--blush);
+}
 
 .admin-header {
     background: #fff;
