@@ -2,7 +2,7 @@
    ALBA ORGANIC – Administration
    ============================================================ */
 
-.admin-body { background: var(--cream); }
+.admin-body { background: var(--blush); }
 
 .admin-header {
     background: #fff;
@@ -23,12 +23,12 @@
 .admin-nav { display: flex; gap: 4px; margin-left: auto; }
 .admin-nav a {
     padding: 9px 16px;
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--ink-soft);
 }
-.admin-nav a:hover { background: var(--rose-pale); color: var(--rose-dark); }
+.admin-nav a:hover { background: var(--blush); color: var(--bordeaux); }
 .admin-nav a.active { background: var(--rose); color: #fff; }
 .admin-user { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--ink-soft); }
 
@@ -62,7 +62,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--sage-dark);
+    color: var(--bordeaux);
     margin: 0 0 6px;
 }
 .stat-value {
@@ -73,10 +73,10 @@
     margin: 0;
 }
 .stat-sub { font-size: 0.82rem; color: var(--ink-soft); margin: 4px 0 0; }
-.stat-revenue { background: linear-gradient(135deg, var(--rose-pale), #fff); border-color: var(--rose-soft); }
-.stat-revenue .stat-value { color: var(--rose-dark); }
+.stat-revenue { background: linear-gradient(135deg, var(--blush), #fff); border-color: var(--rose-soft); }
+.stat-revenue .stat-value { color: var(--bordeaux); }
 .stat-warn .stat-value { color: #B04A3A; }
-.stat-ok .stat-value { color: var(--sage-dark); }
+.stat-ok .stat-value { color: var(--bordeaux); }
 
 .admin-columns {
     display: grid;
@@ -109,23 +109,23 @@
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sage-dark);
+    color: var(--bordeaux);
     border-bottom: 2px solid var(--line);
     padding: 10px 12px;
 }
 .admin-table td {
-    border-bottom: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--blush-dark);
     padding: 11px 12px;
     vertical-align: middle;
 }
-.admin-table tr:hover td { background: var(--cream); }
+.admin-table tr:hover td { background: var(--blush); }
 .admin-table .total-row td { border-top: 2px solid var(--line); }
 .admin-thumb {
     width: 52px;
     height: 52px;
     object-fit: cover;
-    border-radius: 8px;
-    background: var(--cream);
+    border-radius: 2px;
+    background: var(--blush);
 }
 .admin-tags { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
 .admin-actions-cell { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -136,7 +136,7 @@
 .status-pill {
     display: inline-block;
     padding: 4px 12px;
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: 0.76rem;
     font-weight: 600;
     white-space: nowrap;
@@ -144,7 +144,7 @@
 .status-en_attente { background: #F7EBD4; color: #9A7524; }
 .status-confirmee { background: #E3EAF6; color: #3E5C96; }
 .status-expediee { background: #EDE7F4; color: #6B4F94; }
-.status-livree { background: var(--sage-pale); color: var(--sage-dark); }
+.status-livree { background: var(--rose-pale); color: var(--bordeaux); }
 .status-annulee { background: #F8E7E2; color: #8E3B2C; }
 
 .admin-filter-bar {
@@ -158,14 +158,14 @@
     min-width: 200px;
     padding: 10px 16px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 2px;
     font-family: var(--font-body);
     background: #fff;
 }
 .admin-filter-bar select {
     padding: 10px 14px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 2px;
     background: #fff;
     font-family: var(--font-body);
 }
@@ -173,7 +173,7 @@
 .admin-status-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .admin-status-tabs a {
     padding: 8px 18px;
-    border-radius: 999px;
+    border-radius: 2px;
     border: 1px solid var(--line);
     background: #fff;
     font-size: 0.88rem;
@@ -194,8 +194,8 @@
 .check-group { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .admin-images { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .admin-image-item { margin: 0; text-align: center; }
-.admin-image-item img { border-radius: 8px; border: 1px solid var(--line); }
-.admin-image-item figcaption { font-size: 0.72rem; color: var(--sage-dark); margin-top: 4px; }
+.admin-image-item img { border-radius: 2px; border: 1px solid var(--line); }
+.admin-image-item figcaption { font-size: 0.72rem; color: var(--bordeaux); margin-top: 4px; }
 
 .detail-list { margin: 0; }
 .detail-list > div {
@@ -203,14 +203,14 @@
     grid-template-columns: 130px 1fr;
     gap: 10px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--blush-dark);
 }
 .detail-list dt {
     font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sage-dark);
+    color: var(--bordeaux);
     padding-top: 2px;
 }
 .detail-list dd { margin: 0; }
@@ -227,10 +227,10 @@
 .banner-form { margin-bottom: 12px; }
 .banner-actions { margin-top: 10px; }
 .banner-delete { float: right; }
-.admin-sep { border: none; border-top: 1px solid var(--cream-dark); margin: 22px 0; }
+.admin-sep { border: none; border-top: 1px solid var(--blush-dark); margin: 22px 0; }
 
 .testimonial-form {
-    background: var(--cream);
+    background: var(--blush);
     border-radius: var(--radius-small);
     padding: 18px;
     margin-bottom: 20px;
@@ -248,15 +248,15 @@
 .testimonial-edit input[type="text"], .testimonial-edit input[type="number"], .testimonial-edit textarea {
     padding: 9px 12px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 2px;
     font-family: var(--font-body);
     background: #fff;
 }
 .testimonial-edit .form-row { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
 
 .flash-message {
-    background: var(--sage-pale);
-    color: var(--sage-dark);
+    background: var(--rose-pale);
+    color: var(--bordeaux);
     border-radius: var(--radius-small);
     padding: 13px 20px;
     margin-bottom: 20px;

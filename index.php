@@ -27,42 +27,67 @@ $news = db()->query(
 
 $testimonials = db()->query('SELECT * FROM testimonials WHERE visible = 1 ORDER BY created_at DESC LIMIT 6')->fetchAll();
 
+$leafDivider = '<svg class="leaf-divider" width="72" height="18" viewBox="0 0 72 18" fill="none" aria-hidden="true">'
+    . '<path d="M2 14 C 14 4 26 4 34 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'
+    . '<circle cx="38" cy="10" r="1.6" fill="currentColor"/>'
+    . '<path d="M42 10 C 50 4 62 4 70 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'
+    . '</svg>';
+
+function section_header(string $num, string $kicker, string $title, string $intro = '', string $divider = ''): void
+{
+    echo '<header class="section-header reveal">';
+    echo '<p class="kicker"><span class="num">( ' . e($num) . ' )</span>' . e($kicker) . '</p>';
+    echo '<h2>' . $title . '</h2>';
+    if ($divider) {
+        echo $divider;
+    }
+    if ($intro !== '') {
+        echo '<p>' . e($intro) . '</p>';
+    }
+    echo '</header>';
+}
+
 require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="hero">
     <div class="container hero-inner">
-        <div class="hero-text reveal">
-            <p class="hero-kicker"><?= e(SITE_NAME) ?></p>
-            <h1><?= e($banner['title'] ?? SITE_TAGLINE) ?></h1>
-            <p class="hero-subtitle"><?= e($banner['subtitle'] ?? '') ?></p>
+        <div class="hero-text">
+            <p class="kicker">Maison de cosmétiques — Dakar</p>
+            <h1>Révélez votre beauté <em class="accent">naturellement.</em></h1>
+            <p class="hero-subtitle">Découvrez l'univers ALBA ORGANIC et prenez soin de votre peau avec des produits sélectionnés pour vos besoins.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary btn-large" href="<?= u($banner['button_link'] ?? 'boutique.php') ?>">
-                    <?= e($banner['button_text'] ?? 'Découvrir la boutique') ?>
-                </a>
-                <a class="btn btn-outline btn-large" href="<?= u('index.php') ?>#gammes">Nos gammes</a>
+                <a class="btn btn-primary" href="<?= u($banner['button_link'] ?? 'boutique.php') ?>"><?= e($banner['button_text'] ?? 'Découvrir la boutique') ?></a>
+                <a class="link-arrow" href="<?= u('index.php') ?>#gammes">Nos gammes →</a>
             </div>
         </div>
-        <div class="hero-visual reveal" aria-hidden="true">
-            <img src="<?= u($banner['image'] ?? 'assets/img/hero.svg') ?>" alt="" width="640" height="640">
+        <div class="hero-visual reveal">
+            <div class="arch">
+                <img src="<?= u($banner['image'] ?? 'assets/img/hero.svg') ?>" alt="Produits de soin ALBA ORGANIC" width="640" height="736">
+            </div>
+            <p class="hero-caption"><span>Soins du visage</span><span>&amp; du corps</span></p>
         </div>
     </div>
-    <div class="hero-leaf hero-leaf-left" aria-hidden="true"></div>
-    <div class="hero-leaf hero-leaf-right" aria-hidden="true"></div>
 </section>
 
-<section class="section section-cream" id="gammes">
+<div class="hero-reassure">
     <div class="container">
-        <header class="section-header reveal">
-            <p class="section-kicker">Nos gammes</p>
-            <h2>Des soins pensés pour votre peau</h2>
-            <p>Trois gammes de soins visage, sélectionnées selon les profils et les besoins cosmétiques de chacune.</p>
-        </header>
+        <ul>
+            <li>Livraison Dakar &amp; régions</li>
+            <li>Wave · Orange Money · À la livraison</li>
+            <li>Conseils personnalisés sur WhatsApp</li>
+        </ul>
+    </div>
+</div>
+
+<section class="section" id="gammes">
+    <div class="container">
+        <?php section_header('01', 'Nos gammes', 'Des soins pensés pour <em class="accent">votre peau</em>', 'Trois gammes de soins visage, sélectionnées selon les profils et les besoins cosmétiques de chacune.', $leafDivider); ?>
         <div class="gamme-grid">
             <?php foreach ($gammes as $gamme): ?>
             <a class="gamme-card reveal" href="<?= u('gamme.php?slug=' . urlencode($gamme['slug'])) ?>">
                 <div class="gamme-card-media">
-                    <img src="<?= u($gamme['image'] ?? '') ?>" alt="<?= e($gamme['name']) ?>" loading="lazy" width="600" height="440">
+                    <img src="<?= u($gamme['image'] ?? '') ?>" alt="<?= e($gamme['name']) ?>" loading="lazy" width="600" height="510">
                 </div>
                 <div class="gamme-card-body">
                     <h3><?= e($gamme['name']) ?></h3>
@@ -76,12 +101,9 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <?php if ($bestSellers): ?>
-<section class="section" id="best-sellers">
+<section class="section section-blush" id="best-sellers">
     <div class="container">
-        <header class="section-header reveal">
-            <p class="section-kicker">Nos meilleures ventes</p>
-            <h2>Les préférées de nos clientes</h2>
-        </header>
+        <?php section_header('02', 'Nos meilleures ventes', 'Les préférées de <em class="accent">nos clientes</em>', '', $leafDivider); ?>
         <div class="product-grid">
             <?php foreach ($bestSellers as $product) require __DIR__ . '/includes/product-card.php'; ?>
         </div>
@@ -92,19 +114,16 @@ require __DIR__ . '/includes/header.php';
 </section>
 <?php endif; ?>
 
-<section class="section section-cream" id="categories">
+<section class="section" id="categories">
     <div class="container">
-        <header class="section-header reveal">
-            <p class="section-kicker">Nos catégories</p>
-            <h2>Chaque geste a son soin</h2>
-        </header>
+        <?php section_header('03', 'Nos catégories', 'Chaque geste a <em class="accent">son soin</em>', '', $leafDivider); ?>
         <div class="cat-grid">
             <?php foreach ($cats as $cat): ?>
             <a class="cat-card reveal" href="<?= u('categorie.php?slug=' . urlencode($cat['slug'])) ?>">
-                <img src="<?= u($cat['image'] ?? '') ?>" alt="<?= e($cat['name']) ?>" loading="lazy" width="400" height="400">
+                <img src="<?= u($cat['image'] ?? '') ?>" alt="<?= e($cat['name']) ?>" loading="lazy" width="400" height="465">
                 <div class="cat-card-overlay">
                     <h3><?= e($cat['name']) ?></h3>
-                    <span>Explorer →</span>
+                    <span>Explorer</span>
                 </div>
             </a>
             <?php endforeach; ?>
@@ -112,52 +131,38 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="section why-section">
-    <div class="container why-grid">
-        <header class="section-header reveal">
-            <p class="section-kicker">Pourquoi choisir ALBA ORGANIC</p>
-            <h2>Une expérience de soin complète</h2>
-        </header>
+<section class="section section-blush">
+    <div class="container">
+        <?php section_header('04', 'Pourquoi choisir ALBA ORGANIC', 'Une expérience de soin <em class="accent">complète</em>', '', $leafDivider); ?>
         <div class="why-items">
             <div class="why-item reveal">
-                <div class="why-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21c-5-3.5-8-7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14 17 17.5 12 21z"/></svg>
-                </div>
+                <span class="why-num">01</span>
                 <h3>Une sélection de produits cosmétiques</h3>
-                <p>Chaque référence est choisie avec soin pour sa qualité et sa douceur.</p>
+                <p>Chaque référence est choisie avec soin pour sa qualité et sa douceur, puis testée avant d'entrer au catalogue.</p>
             </div>
             <div class="why-item reveal">
-                <div class="why-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-                </div>
+                <span class="why-num">02</span>
                 <h3>Des gammes variées</h3>
-                <p>Soins visage par profil de peau, savons, gels de douche, kits et accessoires.</p>
+                <p>Soins visage par profil de peau, savons, gels de douche, kits visage et accessoires : tout votre rituel au même endroit.</p>
             </div>
             <div class="why-item reveal">
-                <div class="why-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-                </div>
+                <span class="why-num">03</span>
                 <h3>Une expérience d'achat simple</h3>
-                <p>Commandez sans créer de compte, payez par Wave, Orange Money ou à la livraison.</p>
+                <p>Commandez sans créer de compte, payez par Wave, Orange Money ou à la livraison, suivez votre colis par téléphone.</p>
             </div>
             <div class="why-item reveal">
-                <div class="why-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12a8 8 0 1 0-3.1 6.3L21 20l-.8-3.4A8 8 0 0 0 21 12z"/><path d="M9 11h6M9 14h4"/></svg>
-                </div>
+                <span class="why-num">04</span>
                 <h3>Un accompagnement personnalisé</h3>
-                <p>Une équipe disponible par WhatsApp et téléphone pour vous conseiller.</p>
+                <p>Une équipe disponible par WhatsApp et téléphone pour vous aider à choisir les soins adaptés à votre peau.</p>
             </div>
         </div>
     </div>
 </section>
 
 <?php if ($news): ?>
-<section class="section section-cream" id="nouveautes">
+<section class="section" id="nouveautes">
     <div class="container">
-        <header class="section-header reveal">
-            <p class="section-kicker">Nouveautés</p>
-            <h2>Les derniers arrivages</h2>
-        </header>
+        <?php section_header('05', 'Nouveautés', 'Les derniers <em class="accent">arrivages</em>', '', $leafDivider); ?>
         <div class="product-grid">
             <?php foreach ($news as $product) require __DIR__ . '/includes/product-card.php'; ?>
         </div>
@@ -166,21 +171,19 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <?php if ($testimonials): ?>
-<section class="section testimonials-section">
+<section class="section section-blush" id="temoignages">
     <div class="container">
-        <header class="section-header reveal">
-            <p class="section-kicker">Témoignages</p>
-            <h2>Vos avis, notre plus belle récompense</h2>
-        </header>
+        <?php section_header('06', 'Témoignages', 'Vos avis, notre plus belle <em class="accent">récompense</em>', '', $leafDivider); ?>
         <div class="testimonials-grid">
             <?php foreach ($testimonials as $t): ?>
             <blockquote class="testimonial reveal">
+                <span class="quote-mark" aria-hidden="true">“</span>
                 <div class="stars" aria-label="<?= (int)$t['rating'] ?> sur 5">
                     <?php for ($i = 1; $i <= 5; $i++): ?>
                     <span class="star <?= $i <= (int)$t['rating'] ? 'on' : '' ?>">★</span>
                     <?php endfor; ?>
                 </div>
-                <p>« <?= e($t['content']) ?> »</p>
+                <p><?= e($t['content']) ?></p>
                 <footer>— <?= e($t['customer_name']) ?></footer>
             </blockquote>
             <?php endforeach; ?>

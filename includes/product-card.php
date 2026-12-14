@@ -21,26 +21,9 @@ $detailUrl = u('produit.php?slug=' . urlencode($product['slug']));
             <span class="badge badge-out">Rupture</span>
             <?php else: ?>
                 <?php if ($promo): ?><span class="badge badge-promo">Promo</span><?php endif; ?>
-                <?php if (!empty($product['is_new'])): ?><span class="badge badge-new">Nouveau</span><?php endif; ?>
-                <?php if (!empty($product['is_best_seller'])): ?><span class="badge badge-best">Best-seller</span><?php endif; ?>
+                <?php if (!empty($product['is_new'])): ?><span class="badge">Nouveau</span><?php endif; ?>
+                <?php if (!empty($product['is_best_seller'])): ?><span class="badge">Best-seller</span><?php endif; ?>
             <?php endif; ?>
-        </div>
-        <div class="product-card-actions">
-            <?php if (!$outOfStock): ?>
-            <form class="add-to-cart-form" method="post" action="<?= u('panier.php') ?>" data-product-id="<?= (int)$product['id'] ?>">
-                <input type="hidden" name="action" value="add">
-                <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
-                <input type="hidden" name="quantity" value="1">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-primary btn-small">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-                    Ajouter au panier
-                </button>
-            </form>
-            <?php else: ?>
-            <span class="btn btn-disabled btn-small">Indisponible</span>
-            <?php endif; ?>
-            <a class="btn btn-outline btn-small" href="<?= $detailUrl ?>">Voir le produit</a>
         </div>
     </div>
     <div class="product-card-body">
@@ -57,5 +40,19 @@ $detailUrl = u('produit.php?slug=' . urlencode($product['slug']));
             <?php endif; ?>
             <span class="price-current"><?= format_fcfa($price) ?></span>
         </p>
+        <div class="product-card-actions">
+            <?php if (!$outOfStock): ?>
+            <form class="add-to-cart-form" method="post" action="<?= u('panier.php') ?>" data-product-id="<?= (int)$product['id'] ?>">
+                <input type="hidden" name="action" value="add">
+                <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                <input type="hidden" name="quantity" value="1">
+                <?= csrf_field() ?>
+                <button type="submit" class="btn btn-primary btn-small">Ajouter</button>
+            </form>
+            <?php else: ?>
+            <span class="btn btn-disabled btn-small">Indisponible</span>
+            <?php endif; ?>
+            <a class="link-arrow" href="<?= $detailUrl ?>">Voir le produit →</a>
+        </div>
     </div>
 </article>
