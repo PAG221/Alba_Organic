@@ -56,23 +56,14 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
                 <li><a href="<?= u('index.php') ?>">Accueil</a></li>
                 <li><a href="<?= u('boutique.php') ?>">Boutique</a></li>
                 <li class="has-submenu">
-                    <a href="<?= u('index.php') ?>#gammes">Nos gammes</a>
+                    <a href="<?= u('boutique.php') ?>">Collections</a>
                     <ul class="submenu">
-                        <?php foreach ($navCategories as $navCat): if ($navCat['type'] !== 'gamme') continue; ?>
-                        <li><a href="<?= u('gamme.php?slug=' . urlencode($navCat['slug'])) ?>"><?= e($navCat['name']) ?></a></li>
+                        <?php foreach ($navCategories as $navCat): ?>
+                        <li><a href="<?= $navCat['type'] === 'gamme' ? u('gamme.php?slug=' . urlencode($navCat['slug'])) : u('categorie.php?slug=' . urlencode($navCat['slug'])) ?>"><?= e($navCat['name']) ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </li>
-                <li class="has-submenu">
-                    <a href="<?= u('index.php') ?>#categories">Soins</a>
-                    <ul class="submenu">
-                        <li><a href="<?= u('index.php') ?>#categories">Soins visage</a></li>
-                        <li><a href="<?= u('index.php') ?>#categories">Soins corporels</a></li>
-                        <?php foreach ($navCategories as $navCat): if ($navCat['type'] !== 'categorie') continue; ?>
-                        <li><a href="<?= u('categorie.php?slug=' . urlencode($navCat['slug'])) ?>"><?= e($navCat['name']) ?></a></li>
-                        <?php endforeach; ?>
-                    </ul>
-                </li>
+                <li><a href="<?= u('apropos.php') ?>">À propos</a></li>
                 <li><a href="<?= u('contact.php') ?>">Contact</a></li>
             </ul>
         </nav>
@@ -101,8 +92,8 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
         <ul>
             <li><a href="<?= u('index.php') ?>">Accueil</a></li>
             <li><a href="<?= u('boutique.php') ?>">Boutique</a></li>
-            <li><a href="<?= u('index.php') ?>#gammes">Nos gammes</a></li>
-            <li><a href="<?= u('index.php') ?>#categories">Soins visage &amp; corporels</a></li>
+            <li><a href="<?= u('apropos.php') ?>">À propos</a></li>
+            <li><a href="<?= u('suivi.php') ?>">Suivre ma commande</a></li>
             <li><a href="<?= u('contact.php') ?>">Contact</a></li>
             <li><a href="<?= u('cgv.php') ?>">Conditions générales</a></li>
             <li><a href="<?= u('confidentialite.php') ?>">Politique de confidentialité</a></li>

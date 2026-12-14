@@ -319,3 +319,6 @@
     .stat-grid { grid-template-columns: 1fr; }
     .admin-table { display: block; overflow-x: auto; }
 }
+
+.status-en_preparation { background: #F3E8F6; color: #8A4E9E; }
+.inline-form { display: inline; }

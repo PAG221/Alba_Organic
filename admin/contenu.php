@@ -18,7 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($action === 'settings') {
             $keys = ['contact_phone', 'whatsapp_number', 'contact_email', 'contact_address',
                      'instagram_url', 'facebook_url', 'tiktok_url', 'wave_number',
-                     'orange_money_number', 'delivery_fee_dakar', 'delivery_fee_regions', 'about_text'];
+                     'orange_money_number', 'delivery_fee_dakar', 'delivery_fee_regions',
+                     'pickup_address', 'about_text'];
             $stmt = db()->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (:k, :v)
                                    ON DUPLICATE KEY UPDATE setting_value = :v2');
             foreach ($keys as $key) {
@@ -33,6 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $cash = isset($_POST['cash_enabled']) ? '1' : '0';
             $stmt->execute([':k' => 'cash_enabled', ':v' => $cash, ':v2' => $cash]);
+            $pickup = isset($_POST['pickup_enabled']) ? '1' : '0';
+            $stmt->execute([':k' => 'pickup_enabled', ':v' => $pickup, ':v2' => $pickup]);
             flash('admin_notice', 'Informations de contact et de paiement mises à jour.');
             redirect('admin/contenu.php');
         }
@@ -151,6 +154,7 @@ $products = db()->query('SELECT id, name, is_new, is_best_seller, active, promo_
         <nav class="admin-nav">
             <a href="<?= u('admin/index.php') ?>">Tableau de bord</a>
             <a href="<?= u('admin/produits.php') ?>">Produits</a>
+            <a href="<?= u('admin/categories.php') ?>">Catégories</a>
             <a href="<?= u('admin/commandes.php') ?>">Commandes</a>
             <a href="<?= u('admin/contenu.php') ?>" class="active">Contenu</a>
         </nav>
@@ -220,6 +224,14 @@ $products = db()->query('SELECT id, name, is_new, is_best_seller, active, promo_
                         <input type="checkbox" name="cash_enabled" value="1" <?= ($settings['cash_enabled'] ?? '1') === '1' ? 'checked' : '' ?>>
                         <span>Activer le paiement à la livraison</span>
                     </label>
+                    <label class="filter-check">
+                        <input type="checkbox" name="pickup_enabled" value="1" <?= ($settings['pickup_enabled'] ?? '0') === '1' ? 'checked' : '' ?>>
+                        <span>Activer le retrait en boutique (gratuit)</span>
+                    </label>
+                    <div class="form-group">
+                        <label for="pickup_address">Adresse de retrait en boutique</label>
+                        <input type="text" id="pickup_address" name="pickup_address" value="<?= e($settings['pickup_address'] ?? '') ?>" placeholder="Ex.Sacré-Cœur, Dakar — affichée au client au moment de la commande">
+                    </div>
                 </div>
                 <div>
                     <div class="form-group">

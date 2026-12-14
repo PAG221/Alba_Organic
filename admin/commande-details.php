@@ -61,6 +61,7 @@ $methods = payment_methods();
         <nav class="admin-nav">
             <a href="<?= u('admin/index.php') ?>">Tableau de bord</a>
             <a href="<?= u('admin/produits.php') ?>">Produits</a>
+            <a href="<?= u('admin/categories.php') ?>">Catégories</a>
             <a href="<?= u('admin/commandes.php') ?>" class="active">Commandes</a>
             <a href="<?= u('admin/contenu.php') ?>">Contenu</a>
         </nav>
@@ -87,7 +88,10 @@ $methods = payment_methods();
                 <dl class="detail-list">
                     <div><dt>Client</dt><dd><?= e($order['customer_name']) ?></dd></div>
                     <div><dt>Téléphone</dt><dd><a href="tel:<?= e(str_replace(' ', '', $order['customer_phone'])) ?>"><?= e($order['customer_phone']) ?></a></dd></div>
+                    <div><dt>E-mail</dt><dd><?= $order['customer_email'] ? e($order['customer_email']) : '—' ?></dd></div>
+                    <div><dt>Mode de livraison</dt><dd><?= $order['delivery_mode'] === 'retrait' ? 'Retrait en boutique' : 'Livraison à domicile' ?></dd></div>
                     <div><dt>Adresse</dt><dd><?= e($order['delivery_address']) ?></dd></div>
+                    <div><dt>Région</dt><dd><?= e((string)($order['region'] ?? '')) ?></dd></div>
                     <div><dt>Ville / Quartier</dt><dd><?= e($order['city']) ?><?= $order['district'] ? ' – ' . e($order['district']) : '' ?></dd></div>
                     <div><dt>Instructions</dt><dd><?= $order['instructions'] ? e($order['instructions']) : '—' ?></dd></div>
                     <div><dt>Paiement</dt><dd><?= e($methods[$order['payment_method']] ?? $order['payment_method']) ?></dd></div>
@@ -114,7 +118,7 @@ $methods = payment_methods();
                                 <td><?= format_fcfa((int)$order['subtotal']) ?></td>
                             </tr>
                             <tr>
-                                <td colspan="3">Livraison (<?= e($order['city']) ?>)</td>
+                                <td colspan="3">Livraison<?= $order['delivery_mode'] === 'retrait' ? ' (retrait en boutique)' : ' (' . e((string)$order['region'] !== '' ? (string)$order['region'] : (string)$order['city']) . ')' ?></td>
                                 <td><?= format_fcfa((int)$order['delivery_fee']) ?></td>
                             </tr>
                             <tr class="total-row">
@@ -141,7 +145,7 @@ $methods = payment_methods();
                         <button type="submit" class="btn btn-primary">Mettre à jour le statut</button>
                     </form>
                     <p class="muted small-note">
-                        Workflow conseillé : En attente → Confirmée (client et paiement vérifiés) → Expédiée (colis remis au livreur) → Livrée. Utilisez « Annulée » en cas de retrait.
+                        Workflow conseillé : En attente → Confirmée (client et paiement vérifiés) → En préparation (colis en cours) → Expédiée (colis remis au livreur) → Livrée. Utilisez « Annulée » en cas de retrait.
                     </p>
                 </div>
             </div>

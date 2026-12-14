@@ -174,6 +174,7 @@ $pageTitle = ($product ? 'Modifier' : 'Ajouter') . ' un produit – Administrati
         <nav class="admin-nav">
             <a href="<?= u('admin/index.php') ?>">Tableau de bord</a>
             <a href="<?= u('admin/produits.php') ?>" class="active">Produits</a>
+            <a href="<?= u('admin/categories.php') ?>">Catégories</a>
             <a href="<?= u('admin/commandes.php') ?>">Commandes</a>
             <a href="<?= u('admin/contenu.php') ?>">Contenu</a>
         </nav>

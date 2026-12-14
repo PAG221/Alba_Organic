@@ -11,6 +11,7 @@ $stats = db()->query(
         COUNT(*) AS orders_total,
         SUM(status = 'en_attente') AS orders_pending,
         SUM(status = 'confirmee') AS orders_confirmed,
+        SUM(status = 'en_preparation') AS orders_preparing,
         SUM(status = 'expediee') AS orders_shipped,
         SUM(status = 'livree') AS orders_delivered
      FROM orders"
@@ -48,6 +49,7 @@ $statuses = order_statuses();
         <nav class="admin-nav">
             <a href="<?= u('admin/index.php') ?>" class="active">Tableau de bord</a>
             <a href="<?= u('admin/produits.php') ?>">Produits</a>
+            <a href="<?= u('admin/categories.php') ?>">Catégories</a>
             <a href="<?= u('admin/commandes.php') ?>">Commandes</a>
             <a href="<?= u('admin/contenu.php') ?>">Contenu</a>
         </nav>
@@ -81,7 +83,12 @@ $statuses = order_statuses();
             <div class="stat-card">
                 <p class="stat-label">Confirmées</p>
                 <p class="stat-value"><?= (int)($stats['orders_confirmed'] ?? 0) ?></p>
-                <p class="stat-sub">En préparation</p>
+                <p class="stat-sub">Paiements vérifiés</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">En préparation</p>
+                <p class="stat-value"><?= (int)($stats['orders_preparing'] ?? 0) ?></p>
+                <p class="stat-sub">Colis en cours</p>
             </div>
             <div class="stat-card">
                 <p class="stat-label">Expédiées</p>

@@ -55,6 +55,7 @@ require __DIR__ . '/includes/header.php';
         <h1>Votre commande est enregistrée</h1>
         <p class="order-number-line">Numéro de commande : <strong class="order-number"><?= e($order['order_number']) ?></strong></p>
         <p>Conservez ce numéro : il vous sera demandé lors du suivi de livraison. Notre équipe vous contacte au <?= e($order['customer_phone']) ?> pour confirmer.</p>
+        <p><a class="link-arrow" href="<?= u('suivi.php?numero=' . urlencode((string)$order['order_number']) . '&tel=' . urlencode((string)$order['customer_phone'])) ?>">Suivre ma commande →</a></p>
 
         <?php if ($order['payment_method'] === 'wave' || $order['payment_method'] === 'orange_money'): ?>
         <div class="payment-instructions">
