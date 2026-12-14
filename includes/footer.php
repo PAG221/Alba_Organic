@@ -46,10 +46,10 @@ $aboutText = get_setting('about_text');
         <div class="footer-col">
             <h3>Catégories</h3>
             <ul>
-                <?php foreach ($footerCategories as $cat): ?>
+                <?php foreach ($footerCategories as $footerCat): ?>
                 <li>
-                    <a href="<?= $cat['type'] === 'gamme' ? u('gamme.php?slug=' . urlencode($cat['slug'])) : u('categorie.php?slug=' . urlencode($cat['slug'])) ?>">
-                        <?= e($cat['name']) ?>
+                    <a href="<?= $footerCat['type'] === 'gamme' ? u('gamme.php?slug=' . urlencode($footerCat['slug'])) : u('categorie.php?slug=' . urlencode($footerCat['slug'])) ?>">
+                        <?= e($footerCat['name']) ?>
                     </a>
                 </li>
                 <?php endforeach; ?>

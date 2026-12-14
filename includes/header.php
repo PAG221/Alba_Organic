@@ -54,8 +54,8 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
                 <li class="has-submenu">
                     <a href="<?= u('index.php') ?>#gammes">Nos gammes</a>
                     <ul class="submenu">
-                        <?php foreach ($navCategories as $cat): if ($cat['type'] !== 'gamme') continue; ?>
-                        <li><a href="<?= u('gamme.php?slug=' . urlencode($cat['slug'])) ?>"><?= e($cat['name']) ?></a></li>
+                        <?php foreach ($navCategories as $navCat): if ($navCat['type'] !== 'gamme') continue; ?>
+                        <li><a href="<?= u('gamme.php?slug=' . urlencode($navCat['slug'])) ?>"><?= e($navCat['name']) ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </li>
@@ -64,8 +64,8 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
                     <ul class="submenu">
                         <li><a href="<?= u('index.php') ?>#categories">Soins visage</a></li>
                         <li><a href="<?= u('index.php') ?>#categories">Soins corporels</a></li>
-                        <?php foreach ($navCategories as $cat): if ($cat['type'] !== 'categorie') continue; ?>
-                        <li><a href="<?= u('categorie.php?slug=' . urlencode($cat['slug'])) ?>"><?= e($cat['name']) ?></a></li>
+                        <?php foreach ($navCategories as $navCat): if ($navCat['type'] !== 'categorie') continue; ?>
+                        <li><a href="<?= u('categorie.php?slug=' . urlencode($navCat['slug'])) ?>"><?= e($navCat['name']) ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </li>
