@@ -84,9 +84,10 @@ require __DIR__ . '/includes/header.php';
     <div class="container">
         <?php section_header('01', 'Nos gammes', 'Des soins pensés pour <em class="accent">votre peau</em>', 'Trois gammes de soins visage, sélectionnées selon les profils et les besoins cosmétiques de chacune.', $leafDivider); ?>
         <div class="gamme-grid">
-            <?php foreach ($gammes as $gamme): ?>
+            <?php foreach ($gammes as $i => $gamme): ?>
             <a class="gamme-card reveal" href="<?= u('gamme.php?slug=' . urlencode($gamme['slug'])) ?>">
                 <div class="gamme-card-media">
+                    <span class="gamme-card-num"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <img src="<?= u($gamme['image'] ?? '') ?>" alt="<?= e($gamme['name']) ?>" loading="lazy" width="600" height="510">
                 </div>
                 <div class="gamme-card-body">
