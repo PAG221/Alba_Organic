@@ -217,7 +217,7 @@ INSERT INTO products (category_id, name, slug, short_description, description, c
 (7, 'Headband de soin visage', 'headband-soin-visage', 'Headband doux pour maintenir les cheveux pendant le soin.', 'Headband moelleux qui maintient les cheveux éloignés du visage pendant le nettoyage, le masque ou le maquillage.', '', 'Enfiler avant la routine soin, laver régulièrement à la main.', 'Toutes peaux', NULL, 'Pièce unique', 1500, NULL, 70, 0, 0);
 
 INSERT INTO product_images (product_id, image_path, is_main, sort_order)
-SELECT id, CONCAT('assets/img/products/', slug, '.svg'), 1, 0 FROM products;
+SELECT id, 'assets/img/products/visuel-produit-alba.jpg', 1, 0 FROM products;
 
 INSERT INTO testimonials (customer_name, rating, content, visible) VALUES
 ('Aïssatou D.', 5, 'Ma commande est arrivée rapidement et bien emballée. La crème de la gamme Teint Noir est devenue indispensable à ma routine, ma peau est confortable toute la journée.', 1),
