@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
                 ?>
                 <div class="cart-item" data-product-id="<?= (int)$item['product_id'] ?>">
                     <a class="cart-item-img" href="<?= u('produit.php?slug=' . urlencode((string)$p['slug'])) ?>">
-                        <img src="<?= u((string)($p['image_path'] ?? 'assets/img/products/placeholder.svg')) ?>" alt="<?= e($item['name']) ?>" width="110" height="110">
+                        <img src="<?= u((string)($p['image_path'] ?? 'assets/img/products/visuel-produit-alba.jpg')) ?>" alt="<?= e($item['name']) ?>" width="110" height="110">
                     </a>
                     <div class="cart-item-info">
                         <h3><a href="<?= u('produit.php?slug=' . urlencode((string)$p['slug'])) ?>"><?= e($item['name']) ?></a></h3>

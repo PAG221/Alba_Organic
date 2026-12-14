@@ -265,7 +265,7 @@ function find_product_by_slug(string $slug): ?array
     return $stmt->fetch() ?: null;
 }
 
-function product_main_image(int $productId, string $fallback = 'assets/img/products/placeholder.svg'): string
+function product_main_image(int $productId, string $fallback = 'assets/img/products/visuel-produit-alba.jpg'): string
 {
     static $cache = [];
     if (!isset($cache[$productId])) {
@@ -283,7 +283,7 @@ function product_images(int $productId): array
     $stmt->execute([':id' => $productId]);
     $rows = $stmt->fetchAll();
     if (!$rows) {
-        $rows = [['id' => 0, 'image_path' => 'assets/img/products/placeholder.svg']];
+        $rows = [['id' => 0, 'image_path' => 'assets/img/products/visuel-produit-alba.jpg']];
     }
     return $rows;
 }

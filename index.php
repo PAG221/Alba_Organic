@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="hero-visual reveal">
             <div class="arch">
-                <img src="<?= u($banner['image'] ?? 'assets/img/hero.svg') ?>" alt="Produits de soin ALBA ORGANIC" width="640" height="736">
+                <img src="<?= u($banner['image'] ?? 'assets/img/visuel-alba.jpg') ?>" alt="Produits de soin ALBA ORGANIC" width="640" height="736">
             </div>
             <p class="hero-caption"><span>Soins du visage</span><span>&amp; du corps</span></p>
         </div>

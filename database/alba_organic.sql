@@ -172,13 +172,13 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- ============================================================
 
 INSERT INTO categories (id, type, slug, name, description, banner_image, image, sort_order) VALUES
-(1, 'gamme', 'teint-noir', 'Gamme Teint Noir', 'Des soins sélectionnés pour accompagner les besoins des peaux noires : nutrition profonde, confort et douceur au quotidien.', 'assets/img/banners/gamme-teint-noir.svg', 'assets/img/products/gamme-teint-noir.svg', 1),
-(2, 'gamme', 'teint-marron', 'Gamme Teint Marron', 'Des soins pensés pour les peaux marron : hydratation équilibrée et protection du film hydrolipidique.', 'assets/img/banners/gamme-teint-marron.svg', 'assets/img/products/gamme-teint-marron.svg', 2),
-(3, 'gamme', 'teint-clair', 'Gamme Teint Clair', 'Des soins adaptés aux peaux claires : fraîcheur, équilibre et douceur pour un teint reposé.', 'assets/img/banners/gamme-teint-clair.svg', 'assets/img/products/gamme-teint-clair.svg', 3),
-(4, 'categorie', 'savons', 'Savons', 'Savons de soin, savons corporels et savons naturels pour une toilette douce et gourmande.', 'assets/img/banners/cat-savons.svg', 'assets/img/products/savon-de-soin-karite.svg', 4),
-(5, 'categorie', 'gels-douche', 'Gels de douche', 'Des gels de douche onctueux aux parfums délicats pour prendre soin de votre peau chaque jour.', 'assets/img/banners/cat-gels-douche.svg', 'assets/img/products/gel-douche-velours-rose.svg', 5),
-(6, 'categorie', 'kits-visage', 'Kits de soins du visage', 'Des coffrets regroupant l''essentiel des soins visage pour un rituel complet et simplifié.', 'assets/img/banners/cat-kits-visage.svg', 'assets/img/products/kit-soin-visage-complet.svg', 6),
-(7, 'categorie', 'accessoires', 'Accessoires de beauté', 'Gants exfoliants, brosses et accessoires de nettoyage pour parfaire votre routine.', 'assets/img/banners/cat-accessoires.svg', 'assets/img/products/gant-exfoliant-traditionnel.svg', 7);
+(1, 'gamme', 'teint-noir', 'Gamme Teint Noir', 'Des soins sélectionnés pour accompagner les besoins des peaux noires : nutrition profonde, confort et douceur au quotidien.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 1),
+(2, 'gamme', 'teint-marron', 'Gamme Teint Marron', 'Des soins pensés pour les peaux marron : hydratation équilibrée et protection du film hydrolipidique.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 2),
+(3, 'gamme', 'teint-clair', 'Gamme Teint Clair', 'Des soins adaptés aux peaux claires : fraîcheur, équilibre et douceur pour un teint reposé.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 3),
+(4, 'categorie', 'savons', 'Savons', 'Savons de soin, savons corporels et savons naturels pour une toilette douce et gourmande.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 4),
+(5, 'categorie', 'gels-douche', 'Gels de douche', 'Des gels de douche onctueux aux parfums délicats pour prendre soin de votre peau chaque jour.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 5),
+(6, 'categorie', 'kits-visage', 'Kits de soins du visage', 'Des coffrets regroupant l''essentiel des soins visage pour un rituel complet et simplifié.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 6),
+(7, 'categorie', 'accessoires', 'Accessoires de beauté', 'Gants exfoliants, brosses et accessoires de nettoyage pour parfaire votre routine.', 'assets/img/visuel-alba.jpg', 'assets/img/visuel-alba.jpg', 7);
 
 INSERT INTO products (category_id, name, slug, short_description, description, composition, usage_instructions, skin_type, benefits, volume, price, promo_price, stock, is_new, is_best_seller) VALUES
 -- Gamme Teint Noir
@@ -226,7 +226,7 @@ INSERT INTO testimonials (customer_name, rating, content, visible) VALUES
 ('Khady B.', 5, 'Les savons naturels sont parfaits : la peau ne tire pas après la douche. La commande sans compte est simple et rapide, je recommande.', 1);
 
 INSERT INTO banners (page, title, subtitle, image, button_text, button_link, active, sort_order) VALUES
-('accueil', 'Révélez votre beauté naturellement.', 'Découvrez l''univers ALBA ORGANIC et prenez soin de votre peau avec des produits sélectionnés pour vos besoins.', 'assets/img/hero.svg', 'Découvrir la boutique', 'boutique.php', 1, 1);
+('accueil', 'Révélez votre beauté naturellement.', 'Découvrez l''univers ALBA ORGANIC et prenez soin de votre peau avec des produits sélectionnés pour vos besoins.', 'assets/img/visuel-alba.jpg', 'Découvrir la boutique', 'boutique.php', 1, 1);
 
 INSERT INTO site_settings (setting_key, setting_value) VALUES
 ('contact_phone', '+221 77 000 00 00'),
