@@ -93,7 +93,10 @@ require __DIR__ . '/includes/header.php';
                 <?php endif; ?>
 
                 <?php if (!$outOfStock): ?>
-                <form class="add-to-cart-form add-to-cart-detail" data-product-id="<?= (int)$product['id'] ?>">
+                <form class="add-to-cart-form add-to-cart-detail" method="post" action="<?= u('panier.php') ?>" data-product-id="<?= (int)$product['id'] ?>">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                    <?= csrf_field() ?>
                     <div class="qty-selector">
                         <button type="button" class="qty-btn" data-qty-delta="-1" aria-label="Diminuer la quantité">−</button>
                         <input type="number" name="quantity" value="1" min="1" max="<?= $maxQty ?>" inputmode="numeric" aria-label="Quantité">

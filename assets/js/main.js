@@ -5,6 +5,7 @@
     'use strict';
 
     var csrfToken = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+    var BASE_URL = (document.querySelector('meta[name="base-url"]') || {}).content || '/';
     var CART_KEY = 'alba_cart_v1';
 
     /* ---------- Utilitaires ---------- */
@@ -88,7 +89,6 @@
             }
         }).catch(function () { });
     }
-    var BASE_URL = '/';
 
     /* ---------- Header : menu mobile et recherche ---------- */
 

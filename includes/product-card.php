@@ -27,7 +27,11 @@ $detailUrl = u('produit.php?slug=' . urlencode($product['slug']));
         </div>
         <div class="product-card-actions">
             <?php if (!$outOfStock): ?>
-            <form class="add-to-cart-form" data-product-id="<?= (int)$product['id'] ?>">
+            <form class="add-to-cart-form" method="post" action="<?= u('panier.php') ?>" data-product-id="<?= (int)$product['id'] ?>">
+                <input type="hidden" name="action" value="add">
+                <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                <input type="hidden" name="quantity" value="1">
+                <?= csrf_field() ?>
                 <button type="submit" class="btn btn-primary btn-small">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
                     Ajouter au panier

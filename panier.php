@@ -4,6 +4,26 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/functions.php';
 secure_session_start();
 
+/* Traitement des formulaires panier sans JavaScript (fallback) */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verify_csrf($_POST['csrf_token'] ?? null)) {
+        flash('cart_notice', 'Session expirée, merci de réessayer.');
+    } else {
+        $action = (string)($_POST['action'] ?? '');
+        $productId = (int)($_POST['product_id'] ?? 0);
+        if ($action === 'add' && $productId > 0) {
+            flash('cart_notice', cart_add($productId, max(1, (int)($_POST['quantity'] ?? 1)))
+                ? 'Produit ajouté au panier.'
+                : 'Produit indisponible ou stock insuffisant.');
+        } elseif ($action === 'update' && $productId > 0) {
+            cart_update($productId, (int)($_POST['quantity'] ?? 0));
+        } elseif ($action === 'remove' && $productId > 0) {
+            cart_remove($productId);
+        }
+    }
+    redirect('panier.php');
+}
+
 $notice = flash('cart_notice');
 
 require __DIR__ . '/includes/header.php';

@@ -30,6 +30,7 @@ $navCategories = db()->query('SELECT name, slug, type FROM categories WHERE acti
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= u('assets/css/style.css') ?>">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+<meta name="base-url" content="<?= e(BASE_URL) ?>">
 </head>
 <body>
 
