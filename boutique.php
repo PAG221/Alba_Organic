@@ -137,7 +137,7 @@ require __DIR__ . '/includes/header.php';
             <div class="shop-toolbar">
                 <button class="btn btn-outline btn-small filters-toggle" id="filters-toggle" aria-expanded="false">Filtres</button>
                 <form method="get" class="sort-form" id="sort-form">
-                    <?php foreach (['q' => $q, 'categorie' => $cat, 'dispo' => $dispo, 'prix_max' => (string)$prixMax] as $k => $v): if ($v !== ''): ?>
+                    <?php foreach (['q' => (string)$q, 'categorie' => (string)$cat, 'dispo' => (string)$dispo, 'prix_max' => (string)$prixMax] as $k => $v): if ($v !== ''): ?>
                     <input type="hidden" name="<?= e($k) ?>" value="<?= e($v) ?>">
                     <?php endif; endforeach; ?>
                     <label for="tri">Trier par</label>

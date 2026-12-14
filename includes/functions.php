@@ -13,8 +13,11 @@ function u(string $path): string
     return BASE_URL . ltrim($path, '/');
 }
 
-function e(?string $value): string
+function e(mixed $value): string
 {
+    if (is_array($value)) {
+        $value = implode(', ', array_filter($value, 'is_scalar'));
+    }
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
