@@ -6,16 +6,17 @@
 
 :root {
     --white: #FFFFFF;
-    --blush: #FAF0EE;
-    --blush-deep: #F3E2DF;
-    --rose: #C9A5A0;
-    --rose-soft: #E7D6D2;
-    --bordeaux: #6E3F3D;
-    --bordeaux-dark: #57302E;
-    --ink: #2E2724;
-    --ink-soft: #7B6E6A;
-    --line: #EEE2DF;
-    --sage: #9AA58A;
+    --blush: #FDF1ED;
+    --blush-deep: #F8E3DD;
+    --rose: #D89AA4;
+    --rose-soft: #F3D9DC;
+    --bordeaux: #A85762;
+    --bordeaux-dark: #8C414D;
+    --ink: #4D3A38;
+    --ink-soft: #8C726D;
+    --line: #F4E4E0;
+    --sage: #A9B494;
+    --gold: #C9A45C;
 
     --font-title: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'Jost', 'Segoe UI', sans-serif;
@@ -71,7 +72,7 @@ a:hover { color: var(--bordeaux-dark); }
     color: var(--rose);
     margin: 0 0 14px;
 }
-.kicker .num { color: var(--bordeaux); margin-right: 10px; font-variant-numeric: tabular-nums; }
+.kicker .num { color: var(--gold); margin-right: 10px; font-variant-numeric: tabular-nums; }
 
 .rule { border: none; border-top: 1px solid var(--line); margin: 0; }
 
