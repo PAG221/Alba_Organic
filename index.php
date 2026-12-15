@@ -27,20 +27,12 @@ $news = db()->query(
 
 $testimonials = db()->query('SELECT * FROM testimonials WHERE visible = 1 ORDER BY created_at DESC LIMIT 6')->fetchAll();
 
-$leafDivider = '<svg class="leaf-divider" width="72" height="18" viewBox="0 0 72 18" fill="none" aria-hidden="true">'
-    . '<path d="M2 14 C 14 4 26 4 34 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'
-    . '<circle cx="38" cy="10" r="1.6" fill="currentColor"/>'
-    . '<path d="M42 10 C 50 4 62 4 70 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'
-    . '</svg>';
-
-function section_header(string $num, string $kicker, string $title, string $intro = '', string $divider = ''): void
+function section_header(string $num, string $kicker, string $title, string $intro = ''): void
 {
     echo '<header class="section-header reveal">';
     echo '<p class="kicker"><span class="num">( ' . e($num) . ' )</span>' . e($kicker) . '</p>';
     echo '<h2>' . $title . '</h2>';
-    if ($divider) {
-        echo $divider;
-    }
+    echo '<span class="leaf-divider" aria-hidden="true"></span>';
     if ($intro !== '') {
         echo '<p>' . e($intro) . '</p>';
     }
@@ -82,7 +74,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section" id="gammes">
     <div class="container">
-        <?php section_header('01', 'Nos gammes', 'Des soins pensés pour <em class="accent">votre peau</em>', 'Trois gammes de soins visage, sélectionnées selon les profils et les besoins cosmétiques de chacune.', $leafDivider); ?>
+        <?php section_header('01', 'Nos gammes', 'Des soins pensés pour <em class="accent">votre peau</em>', 'Trois gammes de soins visage, sélectionnées selon les profils et les besoins cosmétiques de chacune.'); ?>
         <div class="gamme-grid">
             <?php foreach ($gammes as $i => $gamme): ?>
             <a class="gamme-card reveal" href="<?= u('gamme.php?slug=' . urlencode($gamme['slug'])) ?>">
@@ -104,7 +96,7 @@ require __DIR__ . '/includes/header.php';
 <?php if ($bestSellers): ?>
 <section class="section section-blush" id="best-sellers">
     <div class="container">
-        <?php section_header('02', 'Nos meilleures ventes', 'Les préférées de <em class="accent">nos clientes</em>', '', $leafDivider); ?>
+        <?php section_header('02', 'Nos meilleures ventes', 'Les préférées de <em class="accent">nos clientes</em>'); ?>
         <div class="product-grid">
             <?php foreach ($bestSellers as $product) require __DIR__ . '/includes/product-card.php'; ?>
         </div>
@@ -117,7 +109,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section" id="categories">
     <div class="container">
-        <?php section_header('03', 'Nos catégories', 'Chaque geste a <em class="accent">son soin</em>', '', $leafDivider); ?>
+        <?php section_header('03', 'Nos catégories', 'Chaque geste a <em class="accent">son soin</em>'); ?>
         <div class="cat-grid">
             <?php foreach ($cats as $cat): ?>
             <a class="cat-card reveal" href="<?= u('categorie.php?slug=' . urlencode($cat['slug'])) ?>">
@@ -134,7 +126,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-blush">
     <div class="container">
-        <?php section_header('04', 'Pourquoi choisir ALBA ORGANIC', 'Une expérience de soin <em class="accent">complète</em>', '', $leafDivider); ?>
+        <?php section_header('04', 'Pourquoi choisir ALBA ORGANIC', 'Une expérience de soin <em class="accent">complète</em>'); ?>
         <div class="why-items">
             <div class="why-item reveal">
                 <span class="why-num">01</span>
@@ -163,7 +155,7 @@ require __DIR__ . '/includes/header.php';
 <?php if ($news): ?>
 <section class="section" id="nouveautes">
     <div class="container">
-        <?php section_header('05', 'Nouveautés', 'Les derniers <em class="accent">arrivages</em>', '', $leafDivider); ?>
+        <?php section_header('05', 'Nouveautés', 'Les derniers <em class="accent">arrivages</em>'); ?>
         <div class="product-grid">
             <?php foreach ($news as $product) require __DIR__ . '/includes/product-card.php'; ?>
         </div>
@@ -174,7 +166,7 @@ require __DIR__ . '/includes/header.php';
 <?php if ($testimonials): ?>
 <section class="section section-blush" id="temoignages">
     <div class="container">
-        <?php section_header('06', 'Témoignages', 'Vos avis, notre plus belle <em class="accent">récompense</em>', '', $leafDivider); ?>
+        <?php section_header('06', 'Témoignages', 'Vos avis, notre plus belle <em class="accent">récompense</em>'); ?>
         <div class="testimonials-grid">
             <?php foreach ($testimonials as $t): ?>
             <blockquote class="testimonial reveal">
